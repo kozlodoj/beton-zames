@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Товарный бетон М100–М400 в Речице и районе: подбор марки, калькулятор кубов, доставка миксером. Концепт лендинга.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бетон «Замес» — Речица">
+<meta property="og:description" content="Привезём раньше, чем схватится. Марки, калькулятор кубов и доставка по району.">
+<meta property="og:image" content="https://kozlodoj.github.io/beton-zames/img/og.jpg">
+<meta property="og:url" content="https://kozlodoj.github.io/beton-zames/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<title>Бетон «Замес»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: страница-плита из бетона; полосы-секции со следами досок опалубки, расчёт — заявка-накладная с перфорацией. Один акцент — оранжевый барабан миксера. */
+:root{
+  --bg:#D3D0CA; --surface:#E1DFDA; --paper:#F1F0EC; --fg:#1F1E1C; --muted:#56534D; --line:#A39F97;
+  --accent:#CF4A12; --accent-ink:#FFFFFF; --accent-wash:rgba(207,74,18,.13); --board:rgba(31,30,28,.07);
+  --display:"Dela Gothic One","Arial Black",Impact,sans-serif;
+  --body:"Golos Text","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#21201E; --surface:#2B2A27; --paper:#35332F; --fg:#EDEAE4; --muted:#A9A49B; --line:#4E4B45;
+    --accent:#FF6B2C; --accent-ink:#1A0E07; --accent-wash:rgba(255,107,44,.15); --board:rgba(237,234,228,.05);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#21201E; --surface:#2B2A27; --paper:#35332F; --fg:#EDEAE4; --muted:#A9A49B; --line:#4E4B45;
+  --accent:#FF6B2C; --accent-ink:#1A0E07; --accent-wash:rgba(255,107,44,.15); --board:rgba(237,234,228,.05);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  background-color:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--fg);
+  font:400 16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.wrap{
+  max-width:1160px; margin-inline:auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* type */
+h1,h2{font-family:var(--display); font-weight:400; margin:0; text-wrap:balance}
+h1{font-size:clamp(2.1rem, 5.1vw, 4rem); line-height:1.04; letter-spacing:-.005em}
+h1 em{font-style:normal; color:var(--accent)}
+h2{font-size:clamp(1.7rem, 3.4vw, 2.6rem); line-height:1.08}
+h3{font:600 1.1rem/1.3 var(--body); margin:0}
+p{margin:0}
+.eyebrow{display:flex; align-items:center; gap:.55rem; font:500 .76rem/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.eyebrow::before{content:""; width:.6rem; height:.6rem; background:var(--accent); flex:none}
+.sub{color:var(--muted); max-width:38rem; font-size:1.05rem}
+.sec-head{display:grid; gap:.75rem}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  font:600 1rem/1 var(--body); padding:.95rem 1.25rem;
+  border:2px solid var(--fg); background:var(--paper); color:var(--fg);
+  text-decoration:none; cursor:pointer;
+  box-shadow:4px 4px 0 var(--fg); transition:transform .12s, box-shadow .12s;
+}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--fg)}
+.btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--fg)}
+.btn--accent{background:var(--accent); color:var(--accent-ink)}
+.btn--plain{box-shadow:none; background:transparent}
+.btn--plain:hover,.btn--plain:active{transform:none; box-shadow:none; background:var(--accent-wash)}
+.btn--small{padding:.6rem .85rem; font-size:.9rem; box-shadow:3px 3px 0 var(--fg)}
+
+/* bands */
+.band{padding-block:clamp(3rem, 7vw, 5.5rem)}
+.band > .wrap{display:grid; gap:clamp(1.75rem, 3.5vw, 2.5rem)}
+.band--slab{
+  background-color:var(--surface);
+  background-image:repeating-linear-gradient(180deg, transparent 0 139px, var(--board) 139px 141px);
+  border-block:2px solid var(--fg);
+}
+
+/* header */
+.top{border-bottom:2px solid var(--fg)}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.9rem; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:.7rem; text-decoration:none}
+.brand-name{font:400 1.45rem/1 var(--display); letter-spacing:.02em}
+.brand-sub{display:block; font:500 .7rem/1.2 var(--mono); color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:.2rem}
+.mark{width:48px; height:48px; flex:none; display:block; animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav{display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap}
+.nav a{font-weight:500; text-decoration:none; border-bottom:2px solid transparent; padding-block:.2rem}
+.nav a:hover{border-color:var(--accent)}
+.nav .tel{font:600 .95rem var(--mono); border:2px solid var(--fg); padding:.45rem .7rem}
+.nav .tel:hover{background:var(--fg); color:var(--bg)}
+@media (max-width:760px){ .nav a:not(.tel){display:none} }
+
+/* hero */
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(2rem,5vw,4rem); align-items:center; padding-block:clamp(2.5rem,6vw,4.5rem)}
+@media (max-width:900px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} }
+.hero-copy{display:grid; gap:1.4rem; min-width:0}
+.lead{font-size:1.15rem; max-width:34rem}
+.cta{display:flex; flex-wrap:wrap; gap:.9rem 1rem}
+.spec{display:flex; flex-wrap:wrap; border:2px solid var(--fg); font-family:var(--mono); width:fit-content; max-width:100%; background:var(--paper)}
+.spec > *{padding:.5rem .75rem}
+.spec-k{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); align-self:center}
+.spec-v{font-weight:600; border-left:2px solid var(--fg)}
+.spec-p{font-weight:600; background:var(--fg); color:var(--bg)}
+.facts{list-style:none; margin:0; padding:1.1rem 0 0; border-top:2px solid var(--fg); display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:1rem 1.5rem}
+.facts li{display:grid; gap:.2rem; align-content:start}
+.facts b{font:400 1.6rem/1.1 var(--display)}
+.facts span{color:var(--muted); font-size:.92rem; line-height:1.4}
+
+/* slab toy */
+.slab-card{background:var(--surface); border:2px solid var(--fg); padding:.9rem; display:grid; gap:.75rem; box-shadow:8px 8px 0 var(--fg); min-width:0}
+.slab-head{display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; flex-wrap:wrap}
+.slab-head h3{font:400 1.15rem/1.2 var(--display)}
+.slab-head span{font:500 .78rem var(--mono); color:var(--muted)}
+.slab-canvas{display:block; width:100%; max-width:100%; aspect-ratio:5/4; touch-action:none; cursor:crosshair; border:2px solid var(--fg); background:#86827B}
+.slab-canvas.is-dry{cursor:not-allowed}
+.slab-foot{display:flex; align-items:center; gap:.9rem; flex-wrap:wrap}
+.cure{flex:1; min-width:140px; display:grid; gap:.35rem}
+.cure-label{display:flex; justify-content:space-between; font:500 .78rem var(--mono); color:var(--muted)}
+.cure-track{height:8px; border:1.5px solid var(--fg); background:var(--paper)}
+.cure-bar{height:100%; width:0; background:var(--accent)}
+.slab-note{font-size:.9rem; color:var(--muted); min-height:1.4em}
+
+/* winter strip */
+.winter{background:var(--fg); color:var(--bg); position:relative}
+.winter::before,.winter::after{content:""; position:absolute; left:0; right:0; height:10px; background:repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--fg) 14px 28px)}
+.winter::before{top:0} .winter::after{bottom:0}
+.winter .wrap{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1rem 1.75rem; align-items:center; padding-block:2rem}
+.winter-ico{width:72px; height:auto}
+.winter-copy{display:grid; gap:.5rem; min-width:0}
+.winter-truck{width:clamp(220px,24vw,300px); height:auto; margin-block:-3.4rem -1rem; position:relative; z-index:1}
+.winter-t{font:400 clamp(1.3rem,2.6vw,1.8rem)/1.15 var(--display)}
+.winter p{max-width:44rem; opacity:.88}
+.temp{font:600 .9rem var(--mono); color:var(--accent)}
+@media (max-width:860px){ .winter-truck{display:none} .winter .wrap{grid-template-columns:auto minmax(0,1fr)} }
+@media (max-width:520px){ .winter .wrap{grid-template-columns:minmax(0,1fr)} .winter-ico{width:56px} }
+
+/* grades */
+.chips{display:flex; flex-wrap:wrap; gap:.5rem}
+.chip{font:500 .95rem/1.2 var(--body); padding:.55rem .9rem; border:1.5px solid var(--fg); background:transparent; color:var(--fg); cursor:pointer}
+.chip:hover{background:var(--accent-wash)}
+.chip[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+.pick-note{font-size:1.05rem; min-height:1.6em}
+.pick-note b{color:var(--accent)}
+.table-wrap{overflow-x:auto; border-top:2px solid var(--fg)}
+.grades{width:100%; min-width:760px; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.grades th{font:500 .7rem/1.3 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); text-align:left; padding:.75rem; border-bottom:2px solid var(--fg); white-space:nowrap}
+.grades td{padding:.85rem .75rem; border-bottom:1px solid var(--line); vertical-align:baseline}
+.grades .m{font:400 1.25rem/1 var(--display); white-space:nowrap}
+.grades .code{font-family:var(--mono); white-space:nowrap}
+.grades .price{text-align:right; font:600 1.05rem var(--mono); white-space:nowrap}
+.grades th:last-child{text-align:right}
+.grades tr.is-pick td{background:var(--accent-wash)}
+.grades tr.is-pick td:first-child{box-shadow:inset 5px 0 0 var(--accent)}
+.grades tr.is-pick .m{color:var(--accent)}
+.legend{font-size:.92rem; color:var(--muted); max-width:52rem}
+.legend b{color:var(--fg); font-family:var(--mono)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start}
+@media (max-width:900px){ .calc{grid-template-columns:minmax(0,1fr)} }
+.calc-form{display:grid; gap:1.4rem; min-width:0}
+fieldset{border:0; margin:0; padding:0; min-width:0}
+legend.lbl,.lbl{font:500 .76rem/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:0; margin-bottom:.5rem; display:block}
+.seg{display:flex; border:2px solid var(--fg); background:var(--paper)}
+.seg label{flex:1; position:relative; display:grid; justify-items:center; gap:.35rem; text-align:center; padding:.7rem .4rem .65rem; font-weight:600; cursor:pointer}
+.seg img{width:min(84px, 100%); height:52px; object-fit:contain}
+.seg label + label{border-left:2px solid var(--fg)}
+.seg input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
+.seg label:has(input:checked){background:var(--fg); color:var(--bg)}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent); outline-offset:2px; z-index:1}
+.fields{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:.9rem}
+.field{display:grid; gap:.4rem; min-width:0}
+.field > label{font-size:.9rem; font-weight:500; overflow-wrap:anywhere}
+.inp{display:flex; border:2px solid var(--fg); background:var(--paper)}
+.inp:focus-within{outline:3px solid var(--accent); outline-offset:2px}
+.inp input,.inp select{flex:1; min-width:0; border:0; background:transparent; color:var(--fg); font:500 1.1rem var(--mono); padding:.65rem .7rem; outline:none; font-variant-numeric:tabular-nums}
+.inp select{font:500 1rem var(--body); cursor:pointer}
+.unit{display:grid; place-items:center; padding:0 .7rem; font:500 .9rem var(--mono); color:var(--muted); border-left:1.5px solid var(--line)}
+.checks{display:grid; gap:.75rem}
+.check{display:flex; gap:.7rem; align-items:flex-start; cursor:pointer}
+.check input{width:1.25rem; height:1.25rem; margin:.15rem 0 0; accent-color:var(--accent); flex:none; cursor:pointer}
+.check small{display:block; color:var(--muted); font-size:.88rem}
+
+.docket{
+  position:relative; background:var(--paper); color:var(--fg);
+  padding:2rem 1.4rem 1.5rem; font-family:var(--mono); font-size:.92rem;
+  display:grid; gap:1rem; min-width:0;
+  -webkit-mask:radial-gradient(circle 7px at 50% 0, transparent 96%, #000 100%) 0 0/18px 100% repeat-x;
+  mask:radial-gradient(circle 7px at 50% 0, transparent 96%, #000 100%) 0 0/18px 100% repeat-x;
+}
+.docket-shadow{filter:drop-shadow(0 16px 22px rgba(0,0,0,.2)); min-width:0}
+.docket-head{display:grid; gap:.25rem; padding-right:7.5rem; border-bottom:2px solid var(--fg); padding-bottom:.9rem}
+.docket-title{font:400 1.05rem/1.25 var(--display); letter-spacing:.02em}
+.docket-meta{color:var(--muted); font-size:.8rem}
+.stamp{position:absolute; top:1.9rem; right:1.1rem; font:600 .74rem/1 var(--mono); letter-spacing:.14em; color:var(--accent); border:2px solid var(--accent); padding:.4rem .55rem; transform:rotate(-7deg); text-transform:uppercase}
+.seal{position:absolute; top:1rem; right:.9rem; width:96px; height:auto; transform:rotate(-12deg)}
+.seal.is-in{animation:stampIn .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes stampIn{from{transform:rotate(-30deg) scale(1.7); opacity:0} to{transform:rotate(-12deg) scale(1); opacity:1}}
+.rows{display:grid; gap:.55rem; margin:0}
+.row{display:flex; align-items:baseline; gap:.5rem; min-width:0}
+.row dt{color:var(--muted); flex:none; max-width:60%}
+.row .dots{flex:1; min-width:1rem; border-bottom:1.5px dotted var(--line); transform:translateY(-.3em)}
+.row dd{margin:0; text-align:right; font-weight:500; font-variant-numeric:tabular-nums; min-width:0; overflow-wrap:anywhere}
+.row.is-off dd{color:var(--muted)}
+.trucks{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; min-height:40px; padding-block:.4rem; border-block:1px dashed var(--line)}
+.trucks img{width:88px; height:auto}
+.trucks span{color:var(--muted); font-size:.82rem}
+.total{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap}
+.total span{font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.total b{font:400 clamp(1.8rem,4vw,2.5rem)/1 var(--display); font-variant-numeric:tabular-nums}
+.docket-actions{display:flex; flex-wrap:wrap; gap:.8rem; align-items:center}
+.copy-msg{font-family:var(--body); font-size:.9rem; color:var(--muted)}
+.copy-fallback{width:100%; min-height:9rem; font:400 .85rem/1.45 var(--mono); padding:.7rem; border:2px solid var(--fg); background:var(--surface); color:var(--fg); resize:vertical}
+
+/* process */
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(185px,1fr)); gap:1.75rem 1.25rem}
+.steps li{border-top:2px solid var(--fg); padding-top:.9rem; display:grid; gap:.4rem; align-content:start}
+.time{font:600 1.55rem/1 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums}
+.step-ico{width:auto; height:78px; max-width:100%; object-fit:contain; justify-self:start; margin-bottom:.35rem}
+.quality{display:grid; grid-template-columns:repeat(auto-fit, minmax(290px,1fr)); gap:1.25rem}
+.q-item{display:grid; grid-template-columns:72px minmax(0,1fr); gap:1.1rem; align-items:center; background:var(--surface); border:2px solid var(--fg); padding:1rem 1.15rem}
+.q-item img{width:72px; height:auto}
+.q-item div{display:grid; gap:.3rem; min-width:0}
+.q-item p{color:var(--muted); font-size:.95rem}
+.steps p{color:var(--muted)}
+
+/* fleet */
+.fleet{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:1.25rem}
+.unit-card{background:var(--paper); border:2px solid var(--fg); padding:1.1rem 1.1rem 1.25rem; display:grid; gap:.55rem; align-content:start}
+.unit-pic{width:100%; height:132px; object-fit:contain; object-position:left bottom; margin-bottom:.35rem}
+.unit-pic--s{width:80%}
+.unit-spec{font:600 .82rem var(--mono); color:var(--accent); letter-spacing:.02em}
+.unit-card p{color:var(--muted); font-size:.95rem}
+
+/* delivery */
+.delivery{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(1.75rem,4vw,3rem); align-items:start}
+@media (max-width:860px){ .delivery{grid-template-columns:minmax(0,1fr)} }
+.zones{margin:0; border-top:2px solid var(--fg)}
+.zone{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.95rem 0; border-bottom:1px solid var(--line)}
+.zone dt{font-weight:600}
+.zone dt small{display:block; font-weight:400; color:var(--muted); font-size:.88rem}
+.zone dd{margin:0; font:600 1.05rem var(--mono); text-align:right; white-space:nowrap}
+.villages{display:grid; gap:.7rem}
+.tags{display:flex; flex-wrap:wrap; gap:.45rem}
+.tag{font:500 .88rem var(--mono); padding:.35rem .6rem; border:1.5px dashed var(--fg)}
+.map{width:100%; max-width:380px; height:auto; display:block}
+.map .ring{fill:none; stroke:var(--fg); stroke-width:1.5; stroke-dasharray:4 5}
+.map .ring-0{stroke-dasharray:none; stroke-width:2}
+.map .river{fill:none; stroke:var(--line); stroke-width:9; stroke-linecap:round}
+.map text{font:500 11px var(--mono); fill:var(--muted)}
+.map .city{fill:var(--accent); stroke:var(--fg); stroke-width:2}
+.map .city-l{font:400 14px var(--display); fill:var(--fg)}
+.map .dot{fill:var(--fg)}
+
+/* faq */
+.faq{border-top:2px solid var(--fg); max-width:52rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none; cursor:pointer; padding:1.05rem 0; font-weight:600; font-size:1.08rem; display:flex; justify-content:space-between; gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; font:600 1.3rem/1 var(--mono); color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 1.15rem; color:var(--muted); max-width:44rem}
+
+/* contacts */
+.contacts{background:var(--fg); color:var(--bg)}
+.contacts .eyebrow{color:var(--bg); opacity:.75}
+.contacts .wrap{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:2rem 3rem; align-items:end}
+@media (max-width:860px){ .contacts .wrap{grid-template-columns:minmax(0,1fr)} }
+.phone{font:400 clamp(1.9rem,6vw,3.8rem)/1.05 var(--display); letter-spacing:.01em; user-select:all; overflow-wrap:anywhere}
+.contacts .btn{border-color:var(--bg); background:var(--accent); color:var(--accent-ink); box-shadow:4px 4px 0 var(--bg)}
+.contacts .btn:hover{box-shadow:5px 5px 0 var(--bg)}
+.contacts .btn:active{box-shadow:1px 1px 0 var(--bg)}
+.c-list{margin:0; display:grid; gap:.8rem}
+.c-list div{display:grid; gap:.1rem; border-top:1px solid; border-color:inherit; padding-top:.7rem}
+.c-list dt{font:500 .72rem var(--mono); letter-spacing:.1em; text-transform:uppercase; opacity:.7}
+.c-list dd{margin:0; font-weight:500}
+.c-side{display:grid; gap:1.4rem; justify-items:start; min-width:0}
+.c-side .c-list{width:100%}
+.c-seal{width:132px; height:auto; transform:rotate(-10deg)}
+.phone-row{display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center}
+.phone-msg{font-size:.9rem; opacity:.8}
+.fine{font:400 .78rem/1.5 var(--mono); opacity:.6; grid-column:1/-1; border-top:1px solid; padding-top:1.2rem}
+
+@media (prefers-reduced-motion: reduce){
+  .mark{animation:none}
+  .seal.is-in{animation:none}
+  .btn{transition:none}
+}
+
+/* база вместо оболочки артефакта */
+html{color-scheme:light}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Замес, на главную">
+      <img class="mark" src="img/logo-drum.webp" alt="" width="48" height="48">
+      <span><span class="brand-name">ЗАМЕС</span><span class="brand-sub">бетонный узел · Речица</span></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#grades">Марки</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+      <a class="tel" href="#contacts">+375 29 000-00-00</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Товарный бетон · Речица и район</p>
+        <h1>Бетон в Речице. Привезём <em>раньше, чем схватится.</em></h1>
+        <p class="lead">Бетон от М100 до М400 со своего узла. Позвоните до обеда, и миксер приедет в тот же день: в город, в Озерщину, в Холмеч и по всему району.</p>
+        <div class="cta">
+          <a class="btn btn--accent" href="#calc">Посчитать кубы</a>
+          <a class="btn" href="#grades">Марки и цены</a>
+        </div>
+        <div class="spec" aria-label="Пример марки бетона в накладной">
+          <span class="spec-k">так в накладной</span>
+          <span class="spec-v">БСГ М200 В15 П3 F100 W4</span>
+          <span class="spec-p">176 BYN/м³</span>
+        </div>
+        <ul class="facts">
+          <li><b>2 часа</b><span>от звонка до выезда миксера</span></li>
+          <li><b>0 BYN</b><span>доставка по городу от 5 м³</span></li>
+          <li><b>1213</b><span>год, с которого стоит Речица. Фундамент тоже льём надолго</span></li>
+        </ul>
+      </div>
+
+      <figure class="slab-card" style="margin:0">
+        <div class="slab-head">
+          <h3>Распишитесь на свежем</h3>
+          <span>плита 2,0 × 1,6 м · М200</span>
+        </div>
+        <canvas id="slab" class="slab-canvas" role="img" aria-label="Свежая бетонная плита: на ней можно писать пальцем или мышью"></canvas>
+        <div class="slab-foot">
+          <div class="cure">
+            <div class="cure-label"><span>Схватывание</span><span id="cure-pct">0%</span></div>
+            <div class="cure-track"><div class="cure-bar" id="cure-bar"></div></div>
+          </div>
+          <button class="btn btn--small" type="button" id="slab-reset">Залить заново</button>
+        </div>
+        <figcaption class="slab-note" id="slab-note" aria-live="polite">Все в детстве писали имя на свежем бетоне. Допишите своё: плита схватится через 20 секунд после первой черты.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="winter" aria-label="Зимний бетон">
+    <div class="wrap">
+      <img class="winter-ico" src="img/i-winter.webp" alt="" width="284" height="297">
+      <div class="winter-copy">
+        <p class="winter-t">Зима не повод ждать до весны</p>
+        <p>С ноября по март кладём в бетон противоморозную добавку, и он набирает прочность до <span class="temp">−15 °C</span>. Это плюс 7 BYN к цене куба, в калькуляторе включается одной галочкой.</p>
+      </div>
+      <img class="winter-truck" src="img/v-mixer.webp" alt="" width="717" height="360">
+    </div>
+  </section>
+
+  <section class="band" id="grades">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Марки и цены</p>
+        <h2>Что будем лить?</h2>
+        <p class="sub">Выберите работу, и мы подсветим подходящую марку. Цены за 1 м³ с НДС, на узле.</p>
+      </div>
+      <div class="chips" id="tasks" role="group" aria-label="Вид работ"></div>
+      <p class="pick-note" id="pick-note" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table class="grades">
+          <thead>
+            <tr><th>Марка</th><th>Класс</th><th>Подвижность</th><th>Мороз</th><th>Вода</th><th>Для чего</th><th>BYN за м³</th></tr>
+          </thead>
+          <tbody id="grades-body"></tbody>
+        </table>
+      </div>
+      <p class="legend"><b>П3</b> ложится лопатой и подходит для фундаментов. <b>П4</b> течёт почти сам: для насоса и густой арматуры. <b>F</b> показывает, сколько циклов замерзания выдержит бетон, <b>W</b> — насколько он не пропускает воду.</p>
+    </div>
+  </section>
+
+  <section class="band band--slab" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Калькулятор</p>
+        <h2>Сколько кубов нужно</h2>
+        <p class="sub">Считаем объём с запасом 3%, число миксеров и итог. Заявку можно скопировать и отправить нам в Viber или Telegram.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-form" id="calc-form" novalidate>
+          <fieldset>
+            <legend class="lbl">Что заливаем</legend>
+            <div class="seg">
+              <label><input type="radio" name="shape" id="shape-slab" value="slab" checked><img src="img/i-slab.webp" alt="" width="300" height="202">Плита</label>
+              <label><input type="radio" name="shape" id="shape-strip" value="strip"><img src="img/i-strip.webp" alt="" width="300" height="206">Лента</label>
+              <label><input type="radio" name="shape" id="shape-piles" value="piles"><img src="img/i-piles.webp" alt="" width="300" height="189">Столбы</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fields" data-shape="slab">
+            <legend class="vh">Размеры плиты</legend>
+            <div class="field"><label for="s-len">Длина</label><div class="inp"><input id="s-len" type="number" inputmode="decimal" min="0" step="0.1" value="6"><span class="unit">м</span></div></div>
+            <div class="field"><label for="s-wid">Ширина</label><div class="inp"><input id="s-wid" type="number" inputmode="decimal" min="0" step="0.1" value="4"><span class="unit">м</span></div></div>
+            <div class="field"><label for="s-th">Толщина</label><div class="inp"><input id="s-th" type="number" inputmode="decimal" min="0" step="1" value="15"><span class="unit">см</span></div></div>
+          </fieldset>
+
+          <fieldset class="fields" data-shape="strip" hidden>
+            <legend class="vh">Размеры ленточного фундамента</legend>
+            <div class="field"><label for="t-len">Длина всех стен</label><div class="inp"><input id="t-len" type="number" inputmode="decimal" min="0" step="0.5" value="36"><span class="unit">м</span></div></div>
+            <div class="field"><label for="t-wid">Ширина</label><div class="inp"><input id="t-wid" type="number" inputmode="decimal" min="0" step="1" value="40"><span class="unit">см</span></div></div>
+            <div class="field"><label for="t-hgt">Высота</label><div class="inp"><input id="t-hgt" type="number" inputmode="decimal" min="0" step="1" value="80"><span class="unit">см</span></div></div>
+          </fieldset>
+
+          <fieldset class="fields" data-shape="piles" hidden>
+            <legend class="vh">Размеры столбов</legend>
+            <div class="field"><label for="p-n">Сколько столбов</label><div class="inp"><input id="p-n" type="number" inputmode="numeric" min="0" step="1" value="12"><span class="unit">шт</span></div></div>
+            <div class="field"><label for="p-d">Диаметр</label><div class="inp"><input id="p-d" type="number" inputmode="decimal" min="0" step="1" value="20"><span class="unit">см</span></div></div>
+            <div class="field"><label for="p-h">Глубина</label><div class="inp"><input id="p-h" type="number" inputmode="decimal" min="0" step="5" value="150"><span class="unit">см</span></div></div>
+          </fieldset>
+
+          <div class="fields">
+            <div class="field"><label for="c-grade">Марка</label><div class="inp"><select id="c-grade"></select></div></div>
+            <div class="field"><label for="c-zone">Куда везти</label><div class="inp"><select id="c-zone">
+              <option value="city">Речица</option>
+              <option value="z15">до 15 км</option>
+              <option value="z30">до 30 км</option>
+              <option value="z50">до 50 км</option>
+            </select></div></div>
+          </div>
+
+          <div class="checks">
+            <label class="check" for="c-winter"><input type="checkbox" id="c-winter"><span>Противоморозная добавка, +7 BYN/м³<small id="winter-note">Нужна, когда на улице ниже +5 °C.</small></span></label>
+            <label class="check" for="c-pump"><input type="checkbox" id="c-pump"><span>Бетононасос, 480 BYN до 3 часов<small>Если миксер не подъедет к опалубке ближе 6 метров.</small></span></label>
+          </div>
+        </form>
+
+        <div class="docket-shadow">
+        <article class="docket" aria-labelledby="d-title">
+          <span class="stamp" id="stamp">черновик</span>
+          <img class="seal" id="seal" src="img/logo-stamp.webp" alt="Печать «Замес»" width="437" height="440" hidden>
+          <div class="docket-head">
+            <span class="docket-title" id="d-title">Заявка-накладная № <span id="d-no">РЧ-0000</span></span>
+            <span class="docket-meta">от <span id="d-date"></span> · узел «Замес», Речица</span>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>Марка</dt><span class="dots"></span><dd id="d-grade"></dd></div>
+            <div class="row"><dt>Конструкция</dt><span class="dots"></span><dd id="d-shape"></dd></div>
+            <div class="row"><dt>По размерам</dt><span class="dots"></span><dd id="d-raw"></dd></div>
+            <div class="row"><dt>К заказу, +3%</dt><span class="dots"></span><dd id="d-order"></dd></div>
+            <div class="row"><dt>Бетон</dt><span class="dots"></span><dd id="d-concrete"></dd></div>
+            <div class="row" id="r-winter"><dt>Добавка</dt><span class="dots"></span><dd id="d-winter"></dd></div>
+            <div class="row" id="r-delivery"><dt>Доставка</dt><span class="dots"></span><dd id="d-delivery"></dd></div>
+            <div class="row" id="r-pump"><dt>Насос</dt><span class="dots"></span><dd id="d-pump"></dd></div>
+          </dl>
+          <div class="trucks" id="d-trucks" aria-live="polite"></div>
+          <div class="total"><span>Итого с НДС</span><b id="d-total">0,00 BYN</b></div>
+          <div class="docket-actions">
+            <button class="btn btn--accent" type="button" id="copy-order">Скопировать заявку</button>
+            <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+          </div>
+          <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="Текст заявки"></textarea>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">День заливки</p>
+        <h2 id="process-h">Как это происходит</h2>
+      </div>
+      <ol class="steps">
+        <li><img class="step-ico" src="img/i-phone.webp" alt="" width="292" height="298"><span class="time">08:00</span><h3>Звонок</h3><p>Диспетчер спросит объём, марку и как подъехать к опалубке.</p></li>
+        <li><img class="step-ico" src="img/i-cone.webp" alt="" width="300" height="219"><span class="time">08:20</span><h3>Подбор марки</h3><p>Сомневаетесь в марке? Подскажем по чертежу или фото участка.</p></li>
+        <li><img class="step-ico" src="img/i-plant.webp" alt="" width="300" height="269"><span class="time">09:30</span><h3>Замес</h3><p>Мешаем на узле под вашу заявку. Паспорт качества едет вместе с водителем.</p></li>
+        <li><img class="step-ico" src="img/i-road.webp" alt="" width="300" height="279"><span class="time">10:00</span><h3>Выезд</h3><p>Миксер в пути. Водитель позвонит за 15 минут до приезда.</p></li>
+        <li><img class="step-ico" src="img/i-chute.webp" alt="" width="300" height="287"><span class="time">10:30</span><h3>Выгрузка</h3><p>Лотком до 6 метров или насосом. Полчаса на выгрузку входят в цену.</p></li>
+      </ol>
+      <div class="quality">
+        <div class="q-item"><img src="img/i-cert.webp" alt="" width="252" height="300"><div><h3>Паспорт качества на каждую машину</h3><p>Марка, класс, подвижность и время замеса. Водитель отдаёт его вместе с накладной.</p></div></div>
+        <div class="q-item"><img src="img/i-press.webp" alt="" width="294" height="300"><div><h3>Кубики из каждой партии</h3><p>Отливаем контрольные образцы и давим их на прессе через 7 и 28 суток. Протокол пришлём по запросу.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="fleet-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Техника</p>
+        <h2 id="fleet-h">На чём привезём</h2>
+      </div>
+      <div class="fleet">
+        <div class="unit-card">
+          <img class="unit-pic" src="img/v-mixer.webp" alt="Большой миксер" width="717" height="360">
+          <span class="unit-spec">9 м³ · проезд от 3,5 м</span>
+          <h3>Миксер большой</h3>
+          <p>Основная машина. Нужен твёрдый подъезд: после дождя на глине может сесть.</p>
+        </div>
+        <div class="unit-card">
+          <img class="unit-pic unit-pic--s" src="img/v-mixer-small.webp" alt="Малый миксер" width="577" height="322">
+          <span class="unit-spec">5 м³ · проезд от 3 м</span>
+          <h3>Миксер малый</h3>
+          <p>Для узких улиц частного сектора и небольших заливок вроде отмостки.</p>
+        </div>
+        <div class="unit-card">
+          <img class="unit-pic" src="img/v-pump.webp" alt="Бетононасос" width="640" height="493">
+          <span class="unit-spec">стрела 28 м · 480 BYN до 3 ч</span>
+          <h3>Бетононасос</h3>
+          <p>Подаст бетон через забор, на перекрытие второго этажа или в дальний угол участка.</p>
+        </div>
+        <div class="unit-card">
+          <img class="unit-pic" src="img/v-pour.webp" alt="Миксер выгружает бетон лотком" width="760" height="354">
+          <span class="unit-spec">до 6 м · бесплатно</span>
+          <h3>Лоток-удлинитель</h3>
+          <p>Если миксер встаёт ближе 6 метров к опалубке, насос не нужен, и 480 BYN остаются у вас.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--slab" id="delivery">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Доставка</p>
+        <h2>Куда возим</h2>
+        <p class="sub">Цена за рейс одного миксера. На 12 кубов будет два рейса.</p>
+      </div>
+      <div class="delivery">
+        <div class="villages">
+          <dl class="zones">
+            <div class="zone"><dt>Речица<small>в черте города</small></dt><dd>0 BYN от 5 м³<br><small style="font-weight:400">иначе 30 BYN</small></dd></div>
+            <div class="zone"><dt>До 15 км<small>ближние деревни и дачи</small></dt><dd>45 BYN</dd></div>
+            <div class="zone"><dt>До 30 км<small>большая часть района</small></dt><dd>75 BYN</dd></div>
+            <div class="zone"><dt>До 50 км<small>Гомель и дальше считаем отдельно</small></dt><dd>115 BYN</dd></div>
+          </dl>
+          <p class="lbl" style="margin:1rem 0 0">Возим по району</p>
+          <div class="tags">
+            <span class="tag">Озерщина</span><span class="tag">Бабичи</span><span class="tag">Ровенская Слобода</span><span class="tag">Холмеч</span><span class="tag">Заспа</span><span class="tag">Василевичи</span><span class="tag">Горваль</span>
+          </div>
+        </div>
+        <svg class="map" viewBox="0 0 340 340" role="img" aria-label="Схема зон доставки: кольца 15, 30 и 50 километров вокруг Речицы">
+          <path class="river" d="M196 0 C186 60 206 110 186 160 C170 200 196 250 182 340"/>
+          <circle class="ring" cx="170" cy="170" r="150"/>
+          <circle class="ring" cx="170" cy="170" r="90"/>
+          <circle class="ring ring-0" cx="170" cy="170" r="45"/>
+          <text x="170" y="14" text-anchor="middle">50 км</text>
+          <text x="170" y="74" text-anchor="middle">30 км</text>
+          <text x="170" y="119" text-anchor="middle">15 км</text>
+          <text x="214" y="300" transform="rotate(-80 214 300)">Днепр</text>
+          <circle class="dot" cx="288" cy="150" r="4"/>
+          <text x="282" y="140" text-anchor="end">Гомель</text>
+          <image href="img/i-pin.webp" x="149" y="128" width="34" height="44" preserveAspectRatio="xMidYMax meet"/>
+          <text class="city-l" x="144" y="160" text-anchor="end">Речица</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Вопросы</p>
+        <h2 id="faq-h">Что обычно спрашивают</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Сколько кубов заказывать с запасом?</summary>
+          <p>Калькулятор уже добавляет 3% на усадку и потери и округляет до половины куба. Взять чуть больше дешевле, чем ждать второй миксер ради последних 0,3 м³.</p>
+        </details>
+        <details>
+          <summary>Сколько миксер может ждать на объекте?</summary>
+          <p>30 минут на выгрузку входят в цену. Дальше 15 BYN за каждые 15 минут: бетон в барабане живёт около двух часов, водитель торопится не из вредности.</p>
+        </details>
+        <details>
+          <summary>Можно ли заливать в мороз?</summary>
+          <p>Можно, с противоморозной добавкой до −15 °C. Свежую заливку стоит укрыть плёнкой и утеплителем на первые трое суток.</p>
+        </details>
+        <details>
+          <summary>Как оплатить?</summary>
+          <p>Наличными или картой водителю, переводом для частных лиц и по счёту для организаций. НДС уже в цене.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band contacts" id="contacts">
+  <div class="wrap">
+    <div style="display:grid; gap:1.1rem; min-width:0">
+      <p class="eyebrow">Контакты</p>
+      <h2>Звоните, пока не застыло</h2>
+      <div class="phone-row">
+        <span class="phone" id="phone">+375 29 000-00-00</span>
+        <button class="btn btn--small" type="button" id="copy-phone">Скопировать номер</button>
+      </div>
+      <span class="phone-msg" id="phone-msg" aria-live="polite">Viber и Telegram на этот же номер.</span>
+    </div>
+    <div class="c-side">
+      <img class="c-seal" src="img/logo-stamp.webp" alt="" width="437" height="440">
+    <dl class="c-list">
+      <div><dt>Узел</dt><dd>Речица, промзона</dd></div>
+      <div><dt>Диспетчер</dt><dd>Пн–Сб, 7:00–20:00</dd></div>
+      <div><dt>Заявки на завтра</dt><dd>до 18:00 сегодня</dd></div>
+    </dl>
+    </div>
+    <p class="fine">Концепт лендинга. Название «Замес», цены, телефон и адрес выдуманы для макета.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+
+  /* ---------- данные ---------- */
+  const GRADES = [
+    { m: 'М100', b: 'B7,5',  p: 'П3', f: 'F50',  w: 'W2', use: 'Подбетонка, подготовка под фундамент', price: 155 },
+    { m: 'М150', b: 'B12,5', p: 'П3', f: 'F75',  w: 'W2', use: 'Дорожки, отмостка, стяжка', price: 164 },
+    { m: 'М200', b: 'B15',   p: 'П3', f: 'F100', w: 'W4', use: 'Фундамент дома, бани, гаража', price: 176 },
+    { m: 'М250', b: 'B20',   p: 'П3', f: 'F150', w: 'W4', use: 'Монолитная плита, лента под два этажа', price: 187 },
+    { m: 'М300', b: 'B22,5', p: 'П4', f: 'F150', w: 'W6', use: 'Перекрытия, лестницы, бассейны', price: 198 },
+    { m: 'М350', b: 'B25',   p: 'П4', f: 'F200', w: 'W6', use: 'Колонны, ригели, нагруженный монолит', price: 211 },
+    { m: 'М400', b: 'B30',   p: 'П4', f: 'F200', w: 'W8', use: 'Промышленные полы, причалы, мосты', price: 226 },
+  ];
+  const TASKS = [
+    ['Дорожка у дома', 'М150'], ['Отмостка', 'М150'], ['Фундамент дома', 'М200'], ['Баня или гараж', 'М200'],
+    ['Монолитная плита', 'М250'], ['Перекрытие', 'М300'], ['Бассейн', 'М300'], ['Причал на Днепре', 'М400'],
+  ];
+  const ZONES = {
+    city: { label: 'Речица', trip: 30, freeFrom: 5 },
+    z15:  { label: 'до 15 км', trip: 45 },
+    z30:  { label: 'до 30 км', trip: 75 },
+    z50:  { label: 'до 50 км', trip: 115 },
+  };
+  const RESERVE = 0.03, TRUCK = 9, WINTER = 7, PUMP = 480;
+  const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+
+  const fmt = (n, d = 2) => n.toLocaleString('ru-RU', { maximumFractionDigits: d });
+  const vol = n => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' м³';
+  const money = n => n.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' BYN';
+  const gradeBy = m => GRADES.find(g => g.m === m) || GRADES[2];
+  const code = g => `${g.b} ${g.p} ${g.f} ${g.w}`;
+
+  /* ---------- марки ---------- */
+  const body = $('#grades-body');
+  body.innerHTML = GRADES.map(g => `
+    <tr data-m="${g.m}">
+      <td class="m">${g.m}</td><td class="code">${g.b}</td><td class="code">${g.p}</td>
+      <td class="code">${g.f}</td><td class="code">${g.w}</td><td>${g.use}</td><td class="price">${g.price}</td>
+    </tr>`).join('');
+
+  const gradeSel = $('#c-grade');
+  gradeSel.innerHTML = GRADES.map(g => `<option value="${g.m}">${g.m} · ${g.b} · ${g.price} BYN</option>`).join('');
+
+  const chips = $('#tasks');
+  chips.innerHTML = TASKS.map(([t], i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+
+  function highlight(m) {
+    body.querySelectorAll('tr').forEach(tr => tr.classList.toggle('is-pick', tr.dataset.m === m));
+  }
+  function pickTask(i) {
+    const [task, m] = TASKS[i];
+    const g = gradeBy(m);
+    chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.i === i)));
+    highlight(m);
+    $('#pick-note').innerHTML = `${task}: берите <b>${g.m}</b> (${g.b}), ${g.price} BYN за куб. Подставили в калькулятор.`;
+    gradeSel.value = m;
+    calc();
+  }
+  chips.addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (c) pickTask(+c.dataset.i);
+  });
+
+  /* ---------- калькулятор ---------- */
+  const num = id => {
+    const v = parseFloat(String($('#' + id).value).replace(',', '.'));
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  };
+  const shapeNow = () => (document.querySelector('input[name="shape"]:checked') || {}).value || 'slab';
+
+  function shapeInfo(s) {
+    if (s === 'strip') {
+      const l = num('t-len'), w = num('t-wid'), h = num('t-hgt');
+      return { v: l * (w / 100) * (h / 100), desc: `лента ${fmt(l)} м, ${fmt(w)}×${fmt(h)} см` };
+    }
+    if (s === 'piles') {
+      const n = Math.round(num('p-n')), d = num('p-d'), h = num('p-h');
+      return { v: n * Math.PI * Math.pow(d / 200, 2) * (h / 100), desc: `столбы ${n} шт., ⌀${fmt(d)} см, ${fmt(h)} см` };
+    }
+    const l = num('s-len'), w = num('s-wid'), t = num('s-th');
+    return { v: l * w * (t / 100), desc: `плита ${fmt(l)}×${fmt(w)} м, ${fmt(t)} см` };
+  }
+
+  let last = null;
+  function calc() {
+    const s = shapeNow();
+    document.querySelectorAll('[data-shape]').forEach(f => { f.hidden = f.dataset.shape !== s; });
+    const info = shapeInfo(s);
+    const g = gradeBy(gradeSel.value);
+    const zone = ZONES[$('#c-zone').value] || ZONES.city;
+    const raw = info.v;
+    const order = raw > 0 ? Math.max(1, Math.ceil(raw * (1 + RESERVE) * 2 - 1e-9) / 2) : 0;
+    const trips = Math.ceil(order / TRUCK);
+    const concrete = order * g.price;
+    const winterOn = $('#c-winter').checked, pumpOn = $('#c-pump').checked;
+    const winter = winterOn ? order * WINTER : 0;
+    const free = zone.freeFrom && order >= zone.freeFrom;
+    const delivery = trips === 0 || free ? 0 : zone.trip * trips;
+    const pump = pumpOn && order > 0 ? PUMP : 0;
+    const total = concrete + winter + delivery + pump;
+
+    $('#d-grade').textContent = `${g.m} · ${code(g)}`;
+    $('#d-shape').textContent = info.desc;
+    $('#d-raw').textContent = raw > 0 ? vol(raw) : 'введите размеры';
+    $('#d-order').textContent = vol(order);
+    $('#d-concrete').textContent = `${fmt(order)} × ${g.price} = ${money(concrete)}`;
+    $('#d-winter').textContent = winterOn ? money(winter) : 'не нужна';
+    $('#r-winter').classList.toggle('is-off', !winterOn);
+    $('#d-delivery').textContent = trips === 0 ? '—' : free ? `${zone.label}, бесплатно` : `${zone.label}, ${trips} × ${zone.trip} = ${money(delivery)}`;
+    $('#r-delivery').classList.toggle('is-off', delivery === 0);
+    $('#d-pump').textContent = pumpOn ? money(pump) : 'лотком';
+    $('#r-pump').classList.toggle('is-off', !pumpOn);
+    $('#d-total').textContent = money(total);
+
+    const shown = Math.min(trips, 6);
+    const truckSvg = '<img src="img/v-mixer.webp" alt="" width="717" height="360">';
+    $('#d-trucks').innerHTML = trips === 0
+      ? '<span>Миксер ждёт размеров</span>'
+      : truckSvg.repeat(shown) + `<span>${trips} ${plural(trips, 'рейс', 'рейса', 'рейсов')} миксера ${TRUCK} м³${trips > shown ? `, показали ${shown}` : ''}</span>`;
+    highlight(g.m);
+
+    last = { g, info, raw, order, trips, winterOn, pumpOn, zone, delivery, total };
+    $('#stamp').hidden = false;
+    const seal = $('#seal');
+    seal.hidden = true; seal.classList.remove('is-in');
+  }
+  function plural(n, one, few, many) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
+  }
+
+  $('#calc-form').addEventListener('input', calc);
+  $('#calc-form').addEventListener('change', calc);
+  $('#calc-form').addEventListener('submit', e => e.preventDefault());
+
+  const now = new Date();
+  const isWinter = [10, 11, 0, 1, 2].includes(now.getMonth());
+  $('#c-winter').checked = isWinter;
+  if (isWinter) $('#winter-note').textContent = `Включили сами: на дворе ${MONTHS[now.getMonth()]}.`;
+  $('#d-no').textContent = 'РЧ-' + String(1000 + Math.floor(Math.random() * 9000));
+  $('#d-date').textContent = now.toLocaleDateString('ru-RU');
+
+  function orderText() {
+    const o = last;
+    return [
+      `Заявка на бетон, узел «Замес» (Речица) № ${$('#d-no').textContent}`,
+      `Марка: ${o.g.m} (${code(o.g)})`,
+      `Конструкция: ${o.info.desc}`,
+      `Объём к заказу: ${vol(o.order)} (по размерам ${vol(o.raw)} + 3%)`,
+      `Куда: ${o.zone.label}, рейсов: ${o.trips}`,
+      `Противоморозная добавка: ${o.winterOn ? 'да' : 'нет'}`,
+      `Бетононасос: ${o.pumpOn ? 'да' : 'нет, лотком'}`,
+      `Итого по расчёту: ${money(o.total)}`,
+      `Телефон для связи: `,
+    ].join('\n');
+  }
+
+  async function copyText(text, msgEl, okMsg, fallback) {
+    try {
+      await navigator.clipboard.writeText(text);
+      msgEl.textContent = okMsg;
+      if (fallback) fallback.hidden = true;
+      return true;
+    } catch (err) {
+      if (fallback) {
+        fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select();
+        msgEl.textContent = 'Браузер не дал скопировать. Текст выделен ниже: нажмите Ctrl+C или ⌘C.';
+      } else {
+        msgEl.textContent = 'Браузер не дал скопировать. Выделите номер и скопируйте вручную.';
+      }
+      return false;
+    }
+  }
+
+  $('#copy-order').addEventListener('click', async () => {
+    if (!last || last.order === 0) { $('#copy-msg').textContent = 'Сначала введите размеры.'; return; }
+    const ok = await copyText(orderText(), $('#copy-msg'), 'Скопировали. Вставьте в Viber или Telegram и допишите телефон.', $('#copy-fallback'));
+    if (ok) { $('#stamp').hidden = true; const seal = $('#seal'); seal.hidden = false; void seal.offsetWidth; seal.classList.add('is-in'); }
+  });
+  $('#copy-phone').addEventListener('click', () => {
+    copyText($('#phone').textContent, $('#phone-msg'), 'Номер скопирован. Viber и Telegram на этот же номер.');
+  });
+
+  pickTask(2);
+
+  /* ---------- плита ---------- */
+  const cv = $('#slab'), cx = cv.getContext('2d');
+  const bar = $('#cure-bar'), pct = $('#cure-pct'), note = $('#slab-note');
+  const HARDEN = 20000;
+  const NOTE0 = note.textContent;
+  let W = 0, H = 0, DPR = 1, speck = null, strokes = [], cur = null, t0 = 0, prog = 0, locked = false, raf = 0;
+  const slabDate = now.toLocaleDateString('ru-RU');
+  const tex = new Image();
+  tex.decoding = 'async';
+  tex.onload = () => draw();
+  tex.src = 'img/concrete.webp';
+
+  function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    buildSpeck(); draw();
+  }
+
+  function buildSpeck() {
+    speck = document.createElement('canvas');
+    speck.width = cv.width; speck.height = cv.height;
+    const s = speck.getContext('2d');
+    s.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const r = rng(1213);
+    const n = Math.round(W * H / 30);
+    for (let i = 0; i < n; i++) {
+      const x = r() * W, y = r() * H;
+      const big = r() > 0.94;
+      const rad = big ? 1.2 + r() * 2.4 : 0.3 + r() * 1.1;
+      const dark = r() < 0.55;
+      s.fillStyle = dark ? `rgba(38,35,31,${0.1 + r() * 0.28})` : `rgba(255,255,255,${0.07 + r() * 0.2})`;
+      s.beginPath(); s.arc(x, y, rad, 0, Math.PI * 2); s.fill();
+    }
+    for (let i = 0; i < Math.round(W * H / 2600); i++) {
+      const x = r() * W, y = r() * H, rad = 0.8 + r() * 1.6;
+      s.fillStyle = 'rgba(25,23,20,.45)';
+      s.beginPath(); s.arc(x, y, rad, 0, Math.PI * 2); s.fill();
+      s.fillStyle = 'rgba(255,255,255,.25)';
+      s.beginPath(); s.arc(x + 0.6, y + 0.6, rad * 0.6, 0, Math.PI * 2); s.fill();
+    }
+  }
+
+  function carve(text, x, y) {
+    cx.fillStyle = 'rgba(255,255,255,.32)'; cx.fillText(text, x + 1.6, y + 1.6);
+    cx.fillStyle = 'rgba(30,28,25,.58)'; cx.fillText(text, x, y);
+    cx.fillStyle = 'rgba(74,70,64,.5)'; cx.fillText(text, x + 0.8, y + 0.8);
+  }
+
+  function path(pts, dx, dy) {
+    cx.beginPath();
+    pts.forEach((p, i) => { const x = p[0] * W + dx, y = p[1] * H + dy; i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
+    if (pts.length === 1) cx.lineTo(pts[0][0] * W + dx + 0.1, pts[0][1] * H + dy);
+  }
+
+  function groove(pts) {
+    const lw = Math.max(5, W * 0.016);
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    cx.lineWidth = lw; cx.strokeStyle = 'rgba(255,255,255,.34)'; path(pts, 1.6, 1.6); cx.stroke();
+    cx.strokeStyle = 'rgba(30,28,25,.62)'; path(pts, 0, 0); cx.stroke();
+    cx.lineWidth = lw * 0.45; cx.strokeStyle = 'rgba(80,76,70,.8)'; path(pts, lw * 0.12, lw * 0.12); cx.stroke();
+  }
+
+  function draw() {
+    if (!W) return;
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const hasTex = tex.complete && tex.naturalWidth > 0;
+    if (hasTex) {
+      const k = Math.max(W / tex.naturalWidth, H / tex.naturalHeight);
+      const tw = tex.naturalWidth * k, th = tex.naturalHeight * k;
+      cx.drawImage(tex, (W - tw) / 2, (H - th) / 2, tw, th);
+    } else {
+      cx.fillStyle = '#86827B'; cx.fillRect(0, 0, W, H);
+    }
+    if (prog > 0) { cx.globalAlpha = prog * 0.6; cx.fillStyle = '#C9C5BD'; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1; }
+    const wet = 1 - prog;
+    const g = cx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, `rgba(255,255,255,${(hasTex ? 0.08 : 0.24) * wet})`);
+    g.addColorStop(0.45, 'rgba(255,255,255,0)');
+    g.addColorStop(1, `rgba(0,0,0,${0.12 * wet})`);
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    if (!hasTex && speck) cx.drawImage(speck, 0, 0, W, H);
+
+    cx.textBaseline = 'top';
+    const fs = W * 0.13;
+    cx.font = `${fs}px "Dela Gothic One", "Arial Black", sans-serif`;
+    carve('РЕЧИЦА', W * 0.07, H * 0.08);
+    const fs2 = W * 0.05;
+    cx.font = `600 ${fs2}px "IBM Plex Mono", monospace`;
+    carve(slabDate, W * 0.075, H * 0.08 + fs * 1.2);
+
+    strokes.forEach(groove);
+  }
+
+  function setCure() {
+    bar.style.width = (prog * 100).toFixed(1) + '%';
+    pct.textContent = Math.round(prog * 100) + '%';
+  }
+
+  function tick() {
+    prog = Math.min(1, (performance.now() - t0) / HARDEN);
+    setCure(); draw();
+    if (prog < 1) raf = requestAnimationFrame(tick);
+    else {
+      locked = true; cur = null; cv.classList.add('is-dry');
+      note.textContent = 'Схватилось. Теперь это навсегда, как в детстве. Можно залить новую плиту.';
+    }
+  }
+
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+
+  cv.addEventListener('pointerdown', e => {
+    if (locked) { note.textContent = 'Уже схватилось, ногтем не процарапать. Нажмите «Залить заново».'; return; }
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    cur = [pt(e)]; strokes.push(cur);
+    if (!t0) { t0 = performance.now(); note.textContent = 'Пишите быстрее: бетон уже схватывается.'; raf = requestAnimationFrame(tick); }
+    draw();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!cur || locked) return;
+    const p = pt(e), l = cur[cur.length - 1];
+    if (Math.hypot((p[0] - l[0]) * W, (p[1] - l[1]) * H) < 2) return;
+    cur.push(p); draw();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { cur = null; }));
+
+  $('#slab-reset').addEventListener('click', () => {
+    cancelAnimationFrame(raf);
+    strokes = []; cur = null; t0 = 0; prog = 0; locked = false;
+    cv.classList.remove('is-dry'); setCure(); note.textContent = NOTE0; draw();
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv);
+  else window.addEventListener('resize', resize);
+  resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load('40px "Dela Gothic One"'), document.fonts.load('600 20px "IBM Plex Mono"')]).then(draw, () => {});
+  }
+
+})();
+</script>
+</body>
+</html>
